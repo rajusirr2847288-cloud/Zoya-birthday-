@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Zoya!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to bottom right, #ff9a9e, #fad0c4, #ffd1ff);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Intro Screen */
+        #intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1.5s ease-out;
+        }
+
+        .intro-text {
+            font-size: 2.8rem;
+            margin: 20px 0;
+            color: #e75480;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Main Content */
+        #main-content {
+            opacity: 0;
+            transition: opacity 2s ease-in;
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .carousel {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+            border: 8px solid white;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel:hover {
+            transform: scale(1.03);
+        }
+
+        .carousel-inner {
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-item {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            border-radius: 50%;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            color: #e75480;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev-btn {
+            left: 15px;
+        }
+
+        .next-btn {
+            right: 15px;
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+            margin-bottom: 40px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .message-box h2 {
+            color: #e75480;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+
+        .emotional-quote {
+            font-style: italic;
+            margin: 25px 0;
+            line-height: 1.7;
+            font-size: 1.2rem;
+            color: #555;
+            padding: 0 10px;
+        }
+
+        .birthday-wish {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px dashed #fad0c4;
+        }
+
+        .birthday-wish h1 {
+            color: #e75480;
+            margin-bottom: 25px;
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+
+        .birthday-wish p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .birthday-wish h3 {
+            color: #e75480;
+            margin-top: 30px;
+            font-size: 1.8rem;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            top: -10%;
+            font-size: 22px;
+            opacity: 0.7;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0); }
+        }
+
+        .photo-counter {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .carousel {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .intro-text {
+                font-size: 2.2rem;
+            }
+            
+            .message-box {
+                padding: 25px;
+            }
+            
+            .birthday-wish h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Intro Animation Screen -->
+    <div id="intro">
+        <h1 class="intro-text" id="intro-text-1"></h1>
+        <h1 class="intro-text" id="intro-text-2"></h1>
+        <h1 class="intro-text" id="intro-text-3"></h1>
+        <h1 class="intro-text" id="intro-text-4"></h1>
+    </div>
+
+    <!-- Main Website Content -->
+    <div id="main-content" class="hidden">
+        <!-- Photo Carousel -->
+        <div class="carousel">
+            <div class="carousel-inner">
+                <!-- Images have been replaced with the provided ones -->
+                <img src="https://i.ibb.co/7xhtJNDx/IMG-20250402-115722-887.jpg" alt="My Love" class="carousel-item active">
+                <img src="https://i.ibb.co/PzG1RSqx/IMG-20250608-070241-104.jpg" alt="My Love" class="carousel-item">
+                <img src="https://i.ibb.co/Ndh0PYgX/IMG-20250608-073137-304.jpg" alt="My Love" class="carousel-item">
+            </div>
+            <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+            <div class="photo-counter" id="photo-counter">1/3</div>
+        </div>
+
+        <!-- The Emotional Message -->
+        <div class="message-box">
+            <h2>For You, My Zoya 💌</h2>
+            <p class="emotional-quote">"Some hearts understand each other, even if they are miles apart. Ours is one of them."</p>
+            <p class="emotional-quote">"Every day with you in my life is a blessing I thank God for."</p>
+            <p class="emotional-quote">"I might not be there to hold your hand today, but my soul is always with you, celebrating you."</p>
+
+            <!-- The Main Birthday Wish -->
+            <div class="birthday-wish">
+                <h1>Happy Birthday, My Cutie Pie! 🎂🎉</h1>
+                <p>May your day be as radiant as your smile and as wonderful as you are. I love you more than words can say. Here's to the day my favorite person was born!</p>
+                <p>Yours always and forever,</p>
+                <h3>Sameer 🫶🏼</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Falling Hearts Container -->
+    <div class="hearts"></div>
+
+    <script>
+        // Text for the intro animation
+        const introTexts = [
+            "Hello My Love Zoya",
+            "I made this Only for you",
+            "Maybe it's not perfect, but I did my best",
+            "This Side :- Sameer 🫶🏼"
+        ];
+
+        // Function to create falling hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            document.querySelector('.hearts').appendChild(heart);
+
+            let startPos = Math.random() * 100;
+            heart.style.left = startPos + 'vw';
+
+            let duration = Math.random() * 3 + 2;
+            heart.style.animation = `fall ${duration}s linear`;
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Create hearts periodically
+        setInterval(createHeart, 300);
+
+        // Typing effect function
+        function typeWriter(text, element, delay, callback) {
+            let i = 0;
+            element.style.opacity = 1;
+            element.classList.add('visible');
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 100);
+                } else if (callback) {
+                    setTimeout(callback, delay);
+                }
+            }
+            type();
+        }
+
+        // Carousel functionality
+        function startCarousel() {
+            const items = document.querySelectorAll('.carousel-item');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            const counter = document.getElementById('photo-counter');
+            let currentIndex = 0;
+
+            function updateCounter() {
+                counter.textContent = `${currentIndex + 1}/${items.length}`;
+            }
+
+            function showItem(index) {
+                items.forEach(item => item.classList.remove('active'));
+                items[index].classList.add('active');
+                updateCounter();
+            }
+
+            function nextItem() {
+                currentIndex = (currentIndex + 1) % items.length;
+                showItem(currentIndex);
+            }
+
+            function prevItem() {
+                currentIndex = (currentIndex - 1 + items.length) % items.length;
+                showItem(currentIndex);
+            }
+
+            // Auto-slide every 5 seconds
+            let carouselInterval = setInterval(nextItem, 5000);
+
+            // Button clicks
+            nextBtn.addEventListener('click', () => {
+                clearInterval(carouselInterval);
+                nextItem();
+                carouselInterval = setInterval(nextItem, 5000);
+            });
+
+            prevBtn.addEventListener('click', () => {
+                clearInterval(carouselInterval);
+                prevItem();
+                carouselInterval = setInterval(nextItem, 5000);
+            });
+
+            // Initialize counter
+            updateCounter();
+        }
+
+        // Start the animation when page loads
+        window.onload = function() {
+            const intro = document.getElementById('intro');
+            const mainContent = document.getElementById('main-content');
+            
+            // Sequence the intro animations
+            setTimeout(() => {
+                typeWriter(introTexts[0], document.getElementById('intro-text-1'), 800, () => {
+                    typeWriter(introTexts[1], document.getElementById('intro-text-2'), 800, () => {
+                        typeWriter(introTexts[2], document.getElementById('intro-text-3'), 800, () => {
+                            typeWriter(introTexts[3], document.getElementById('intro-text-4'), 1500, () => {
+                                // After all text is typed, fade out intro and show main content
+                                setTimeout(() => {
+                                    intro.style.opacity = 0;
+                                    setTimeout(() => {
+                                        intro.style.display = 'none';
+                                        mainContent.classList.remove('hidden');
+                                        mainContent.style.opacity = 1;
+                                        // Start the carousel after main content is shown
+                                        startCarousel();
+                                    }, 1000);
+                                }, 1500);
+                            });
+                        });
+                    });
+                });
+            }, 500);
+        };
+    </script>
+</body>
+</html>
